@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
 
 enum AppRadioVariant { solid, outline, dotOnly }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import '../ui_component_flutter.dart';
 
@@ -6,6 +6,7 @@ class AppDetailAppbar extends StatelessWidget {
   final String title;
   final bool isBack;
   final VoidCallback? onBack;
+  final List<Widget>? actions;
   final Color? backgroundColor;
   final Color? titleColor;
 
@@ -14,6 +15,7 @@ class AppDetailAppbar extends StatelessWidget {
     required this.title,
     this.isBack = true,
     this.onBack,
+    this.actions,
     this.backgroundColor,
     this.titleColor,
   });
@@ -63,6 +65,17 @@ class AppDetailAppbar extends StatelessWidget {
                         size: size(20),
                         color: resolvedTitleColor,
                       ),
+                    ),
+                  ),
+                ),
+              if (actions != null && actions!.isNotEmpty)
+                Align(
+                  alignment: Alignment.topRight,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: size(4), right: size(8)),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: actions!,
                     ),
                   ),
                 ),

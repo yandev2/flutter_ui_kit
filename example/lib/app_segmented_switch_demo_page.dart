@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
 import 'package:ui_component_flutter/theme/app_scale.dart' as scale;
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppSegmentedSwitchDemoPage extends StatefulWidget {
   const AppSegmentedSwitchDemoPage({super.key});
@@ -47,6 +49,7 @@ class _AppSegmentedSwitchDemoPageState
               });
             },
           ),
+          const DemoCodeActionButton(doc: segmentedSwitchDoc),
         ],
       ),
       body: SingleChildScrollView(
@@ -57,15 +60,17 @@ class _AppSegmentedSwitchDemoPageState
             // ==========================================
             // DEMO 1: String type
             // ==========================================
-            Text(
-              '1. String Values (Default Styling)',
-              style: TextStyle(
+            DemoSectionHeader(
+              title: '1. String Values (Default Styling)',
+              doc: segmentedSwitchDoc,
+              exampleIndex: 0,
+              titleStyle: TextStyle(
                 fontSize: scale.size(16),
                 fontWeight: FontWeight.bold,
                 color: context.uiTheme.onSurface,
               ),
+              padding: EdgeInsets.only(bottom: scale.sizeHeight(16)),
             ),
-            SizedBox(height: scale.sizeHeight(16)),
             AppSegmentedSwitch<String>(
               options: {
                 'Option 1': 'Daily',
@@ -93,15 +98,17 @@ class _AppSegmentedSwitchDemoPageState
             // ==========================================
             // DEMO 2: Boolean type
             // ==========================================
-            Text(
-              '2. Boolean Values (Custom Styling)',
-              style: TextStyle(
+            DemoSectionHeader(
+              title: '2. Boolean Values (Custom Styling)',
+              doc: segmentedSwitchDoc,
+              exampleIndex: 1,
+              titleStyle: TextStyle(
                 fontSize: scale.size(16),
                 fontWeight: FontWeight.bold,
                 color: context.uiTheme.onSurface,
               ),
+              padding: EdgeInsets.only(bottom: scale.sizeHeight(16)),
             ),
-            SizedBox(height: scale.sizeHeight(16)),
             AppSegmentedSwitch<bool>(
               options: {true: 'Yes, I agree', false: 'No, thanks'},
               selectedValue: _selectedBool,
@@ -124,15 +131,17 @@ class _AppSegmentedSwitchDemoPageState
             // ==========================================
             // DEMO 3: Integer type
             // ==========================================
-            Text(
-              '3. Integer Values (Custom Size & Padding)',
-              style: TextStyle(
+            DemoSectionHeader(
+              title: '3. Integer Values (Custom Size & Padding)',
+              doc: segmentedSwitchDoc,
+              exampleIndex: 1,
+              titleStyle: TextStyle(
                 fontSize: scale.size(16),
                 fontWeight: FontWeight.bold,
                 color: context.uiTheme.onSurface,
               ),
+              padding: EdgeInsets.only(bottom: scale.sizeHeight(16)),
             ),
-            SizedBox(height: scale.sizeHeight(16)),
             AppSegmentedSwitch<int>(
               options: {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four'},
               selectedValue: _selectedInt,
@@ -155,15 +164,17 @@ class _AppSegmentedSwitchDemoPageState
             // ==========================================
             // DEMO 4: Custom height
             // ==========================================
-            Text(
-              '4. Custom Height',
-              style: TextStyle(
+            DemoSectionHeader(
+              title: '4. Custom Height',
+              doc: segmentedSwitchDoc,
+              exampleIndex: 1,
+              titleStyle: TextStyle(
                 fontSize: scale.size(16),
                 fontWeight: FontWeight.bold,
                 color: context.uiTheme.onSurface,
               ),
+              padding: EdgeInsets.only(bottom: scale.sizeHeight(16)),
             ),
-            SizedBox(height: scale.sizeHeight(16)),
             AppSegmentedSwitch<String>(
               options: {'A': 'Tab A', 'B': 'Tab B', 'C': 'Tab C'},
               selectedValue: _selectedCompact,

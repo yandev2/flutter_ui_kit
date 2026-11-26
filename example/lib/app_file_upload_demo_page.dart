@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/input_and_selection_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppFileUploadDemoPage extends StatefulWidget {
   const AppFileUploadDemoPage({super.key});
@@ -20,30 +22,24 @@ class _AppFileUploadDemoPageState extends State<AppFileUploadDemoPage> {
   String? _selectedPdfPath;
   String? _updateDocLocalPath;
 
-  Widget _buildSectionTitle(String title, String description) {
+  Widget _buildSectionTitle(
+    String title,
+    String description,
+    int exampleIndex,
+  ) {
     final uiTheme = context.uiTheme;
     final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            fontSize: size(16),
-            color: uiTheme.onBackground,
-          ),
-        ),
-        SizedBox(height: size(4)),
-        Text(
-          description,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: uiTheme.hintColor,
-            fontSize: size(12),
-          ),
-        ),
-        SizedBox(height: size(16)),
-      ],
+    return DemoSectionHeader(
+      title: title,
+      subtitle: description,
+      doc: fileUploadDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: theme.textTheme.titleMedium?.copyWith(
+        fontWeight: FontWeight.bold,
+        fontSize: size(16),
+        color: uiTheme.onBackground,
+      ),
+      padding: EdgeInsets.only(bottom: size(16)),
     );
   }
 
@@ -57,6 +53,9 @@ class _AppFileUploadDemoPageState extends State<AppFileUploadDemoPage> {
             fontSize: size(20),
           ),
         ),
+        actions: const [
+          DemoCodeActionButton(doc: fileUploadDoc),
+        ],
       ),
       backgroundColor: context.uiTheme.background,
       body: SingleChildScrollView(
@@ -70,6 +69,7 @@ class _AppFileUploadDemoPageState extends State<AppFileUploadDemoPage> {
             _buildSectionTitle(
               '1. Tipe Text Field (Compact)',
               'Menyerupai komponen TextField: ada hint saat kosong, dan muncul icon cancel saat file dipilih.',
+              0,
             ),
 
             // Demo 1.1: Standard Text Field File Upload (Empty -> Pick -> Clear)
@@ -143,6 +143,7 @@ class _AppFileUploadDemoPageState extends State<AppFileUploadDemoPage> {
             _buildSectionTitle(
               '2. Tipe Card (Dropzone Besar)',
               'Tampilan card dropzone dotted border dengan tombol aksi di bawahnya.',
+              2,
             ),
 
             AppFileUpload(

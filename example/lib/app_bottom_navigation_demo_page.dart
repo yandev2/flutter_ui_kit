@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
 import 'package:ui_component_flutter/theme/app_scale.dart' as scale;
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppBottomNavigationDemoPage extends StatefulWidget {
   const AppBottomNavigationDemoPage({super.key});
@@ -33,7 +35,10 @@ class _AppBottomNavigationDemoPageState
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: bottomNavigationDoc),
+        ],
       ),
       body: Center(
         child: Column(

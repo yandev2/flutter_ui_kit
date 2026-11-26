@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart'; // Imports the new AnimatedWidgetExtension
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AnimationDemoPage extends StatelessWidget {
   const AnimationDemoPage({super.key});
@@ -8,7 +10,10 @@ class AnimationDemoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Animation Extension Demo')
+        title: const Text('Animation Extension Demo'),
+        actions: const [
+          DemoCodeActionButton(doc: animationDoc),
+        ],
       ),
       body: Center(
         child: SingleChildScrollView(

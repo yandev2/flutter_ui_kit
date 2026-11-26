@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class WidgetExtensionDemoPage extends StatefulWidget {
   const WidgetExtensionDemoPage({super.key});
@@ -19,7 +21,10 @@ class _WidgetExtensionDemoPageState extends State<WidgetExtensionDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: widgetExtensionDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.md),
@@ -39,7 +44,7 @@ class _WidgetExtensionDemoPageState extends State<WidgetExtensionDemoPage> {
           ).paddingBottom(AppSpacing.xl),
 
           // 1. Padding & Background
-          _buildSubtitle('1. .paddingAll() & .backgroundColor()'),
+          _buildSubtitle('1. .paddingAll() & .backgroundColor()', 0),
           Text(
                 'Hello Flutter!',
                 style: TextStyle(
@@ -54,7 +59,7 @@ class _WidgetExtensionDemoPageState extends State<WidgetExtensionDemoPage> {
               .paddingBottom(AppSpacing.xl),
 
           // 2. Visibility
-          _buildSubtitle('2. .visible()'),
+          _buildSubtitle('2. .visible()', 1),
           Row(
             children: [
               Container(color: Colors.red, width: 50, height: 50),
@@ -68,7 +73,7 @@ class _WidgetExtensionDemoPageState extends State<WidgetExtensionDemoPage> {
           ).paddingBottom(AppSpacing.xl),
 
           // 3. Size & Shape
-          _buildSubtitle('3. .sized() & .clipOval()'),
+          _buildSubtitle('3. .sized() & .clipOval()', 1),
           Container(color: Colors.purple)
               .sized(width: 80, height: 80)
               .clipOval()
@@ -76,7 +81,7 @@ class _WidgetExtensionDemoPageState extends State<WidgetExtensionDemoPage> {
               .paddingBottom(AppSpacing.xl),
 
           // 4. Gestures (InkWell Ripple)
-          _buildSubtitle('4. .onInkTap()'),
+          _buildSubtitle('4. .onInkTap()', 2),
           Text(
                 'Klik Saya!',
                 style: TextStyle(color: context.uiTheme.primary, fontSize: 16),
@@ -95,13 +100,15 @@ class _WidgetExtensionDemoPageState extends State<WidgetExtensionDemoPage> {
     );
   }
 
-  Widget _buildSubtitle(String title) {
-    return Text(
-      title,
-      style: Theme.of(
+  Widget _buildSubtitle(String title, int exampleIndex) {
+    return DemoSectionHeader(
+      title: title,
+      doc: widgetExtensionDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: Theme.of(
         context,
       ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-    ).paddingBottom(AppSpacing.sm);
+    );
   }
 }
 

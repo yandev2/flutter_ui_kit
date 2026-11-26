@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class NumExtensionDemoPage extends StatefulWidget {
   const NumExtensionDemoPage({super.key});
@@ -23,12 +25,15 @@ class _NumExtensionDemoPageState extends State<NumExtensionDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: numExtensionDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.md),
         children: [
-          _buildSectionTitle(context, '1. Format to Percentage'),
+          _buildSectionTitle(context, '1. Format to Percentage', 0),
           _buildFormatDemo(
             context,
             'Fraction (0.0 to 1.0) -> "$_fraction"',
@@ -50,7 +55,7 @@ class _NumExtensionDemoPageState extends State<NumExtensionDemoPage> {
             1.5.toPercent(isFraction: true), // Will be 150%
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '2. Thousand Separator'),
+          _buildSectionTitle(context, '2. Thousand Separator', 1),
           _buildFormatDemo(
             context,
             'Large Number -> "$_largeNumber"',
@@ -62,7 +67,7 @@ class _NumExtensionDemoPageState extends State<NumExtensionDemoPage> {
             _largeNumber.toThousandFormat(separator: ','),
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '3. String to Percent (Reverse Parse)'),
+          _buildSectionTitle(context, '3. String to Percent (Reverse Parse)', 2),
           _buildFormatDemo(
             context,
             'Input String -> "$_stringPercent"',
@@ -73,15 +78,18 @@ class _NumExtensionDemoPageState extends State<NumExtensionDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(BuildContext context, String title) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: context.uiTheme.primary,
-          fontWeight: FontWeight.bold,
-        ),
+  Widget _buildSectionTitle(
+    BuildContext context,
+    String title,
+    int exampleIndex,
+  ) {
+    return DemoSectionHeader(
+      title: title,
+      doc: numExtensionDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+        color: context.uiTheme.primary,
+        fontWeight: FontWeight.bold,
       ),
     );
   }

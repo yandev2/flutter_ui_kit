@@ -1,6 +1,8 @@
 import 'package:example/widget_extension_demo_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/formatter_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class CurrencyFormatterDemoPage extends StatefulWidget {
   const CurrencyFormatterDemoPage({super.key});
@@ -30,7 +32,10 @@ class _CurrencyFormatterDemoPageState extends State<CurrencyFormatterDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: currencyFormatterDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
@@ -47,10 +52,12 @@ class _CurrencyFormatterDemoPageState extends State<CurrencyFormatterDemoPage> {
           ).paddingBottom(AppSpacing.xl),
 
           // 1. Input Rupiah (Tanpa Desimal)
-          Text(
-            'Input Rupiah (Tanpa Desimal)',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ).paddingBottom(AppSpacing.xs),
+          const DemoSectionHeader(
+            title: 'Input Rupiah (Tanpa Desimal)',
+            doc: currencyFormatterDoc,
+            exampleIndex: 0,
+            titleStyle: TextStyle(fontWeight: FontWeight.bold),
+          ),
           TextField(
             controller: _rupiahController,
             keyboardType: TextInputType.number,
@@ -71,10 +78,12 @@ class _CurrencyFormatterDemoPageState extends State<CurrencyFormatterDemoPage> {
           ).paddingBottom(AppSpacing.xl),
 
           // 2. Input Dollar (Dengan 2 Desimal)
-          Text(
-            'Input Dollar (2 Desimal Otomatis)',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ).paddingBottom(AppSpacing.xs),
+          const DemoSectionHeader(
+            title: 'Input Dollar (2 Desimal Otomatis)',
+            doc: currencyFormatterDoc,
+            exampleIndex: 1,
+            titleStyle: TextStyle(fontWeight: FontWeight.bold),
+          ),
           TextField(
             controller: _dollarController,
             keyboardType: TextInputType.number,

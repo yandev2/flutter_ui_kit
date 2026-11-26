@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppButtonDemoPage extends StatelessWidget {
   const AppButtonDemoPage({super.key});
@@ -13,12 +15,15 @@ class AppButtonDemoPage extends StatelessWidget {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: buttonDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
         children: [
-          _buildSectionTitle('1. Variants'),
+          _buildSectionTitle('1. Variants', 0),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -61,7 +66,7 @@ class AppButtonDemoPage extends StatelessWidget {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('2. Shapes'),
+          _buildSectionTitle('2. Shapes', 1),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -84,7 +89,7 @@ class AppButtonDemoPage extends StatelessWidget {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('3. Sizes'),
+          _buildSectionTitle('3. Sizes', 1),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -108,7 +113,7 @@ class AppButtonDemoPage extends StatelessWidget {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('4. Icon Placement'),
+          _buildSectionTitle('4. Icon Placement', 2),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -134,7 +139,7 @@ class AppButtonDemoPage extends StatelessWidget {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('5. Icon-Only Buttons'),
+          _buildSectionTitle('5. Icon-Only Buttons', 2),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -156,7 +161,7 @@ class AppButtonDemoPage extends StatelessWidget {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('6. Loading State'),
+          _buildSectionTitle('6. Loading State', 3),
           AppButton(
             text: 'Submit Data',
             isLoading: true,
@@ -164,7 +169,7 @@ class AppButtonDemoPage extends StatelessWidget {
             onPressed: () {},
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('7. Custom Colors'),
+          _buildSectionTitle('7. Custom Colors', 3),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -188,7 +193,7 @@ class AppButtonDemoPage extends StatelessWidget {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('8. Custom Text Style'),
+          _buildSectionTitle('8. Custom Text Style', 3),
           Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -212,7 +217,7 @@ class AppButtonDemoPage extends StatelessWidget {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('9. isMax Full Width'),
+          _buildSectionTitle('9. isMax Full Width', 3),
           AppButton(
             text: 'Full Width in Column',
             isMax: true,
@@ -234,10 +239,12 @@ class AppButtonDemoPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-    ).paddingOnly(bottom: AppSpacing.sm);
+  Widget _buildSectionTitle(String title, int exampleIndex) {
+    return DemoSectionHeader(
+      title: title,
+      doc: buttonDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    );
   }
 }

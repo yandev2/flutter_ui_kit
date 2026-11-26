@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppDialogDemoPage extends StatelessWidget {
   const AppDialogDemoPage({super.key});
@@ -13,15 +15,22 @@ class AppDialogDemoPage extends StatelessWidget {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: dialogDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
         children: [
-          Text(
-            'Klik tombol di bawah ini untuk melihat variasi AppDialog.',
-            style: TextStyle(fontSize: 16, color: context.uiTheme.onSurface),
-          ).paddingOnly(bottom: AppSpacing.xl),
+          DemoSectionHeader(
+            title: '1. Dialog Variants',
+            subtitle:
+                'Klik tombol di bawah ini untuk melihat variasi AppDialog.',
+            doc: dialogDoc,
+            exampleIndex: 0,
+            padding: EdgeInsets.only(bottom: AppSpacing.md),
+          ),
 
           AppButton(
             text: 'Tampilkan Dialog INFO',
@@ -120,10 +129,12 @@ class AppDialogDemoPage extends StatelessWidget {
             },
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          Text(
-            'Dialog dengan Custom Content',
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          ).paddingOnly(bottom: AppSpacing.sm),
+          const DemoSectionHeader(
+            title: '2. Dialog dengan Custom Content',
+            doc: dialogDoc,
+            exampleIndex: 1,
+            titleStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          ),
 
           AppButton(
             text: 'Custom Content Dialog',
@@ -173,10 +184,12 @@ class AppDialogDemoPage extends StatelessWidget {
             },
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          Text(
-            'Interactive Image Viewer',
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          ).paddingOnly(bottom: AppSpacing.sm),
+          const DemoSectionHeader(
+            title: '3. Interactive Image Viewer',
+            doc: dialogDoc,
+            exampleIndex: 2,
+            titleStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          ),
 
           AppButton(
             text: 'Buka Fullscreen Image Viewer',

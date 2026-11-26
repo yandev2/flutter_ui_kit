@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppTimelineDemoPage extends StatefulWidget {
   const AppTimelineDemoPage({super.key});
@@ -49,6 +51,7 @@ class _AppTimelineDemoPageState extends State<AppTimelineDemoPage> {
               });
             },
           ),
+          const DemoCodeActionButton(doc: timelineDoc),
         ],
       ),
       backgroundColor: context.uiTheme.background,
@@ -57,13 +60,14 @@ class _AppTimelineDemoPageState extends State<AppTimelineDemoPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Order Status',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            DemoSectionHeader(
+              title: 'Order Status',
+              doc: timelineDoc,
+              titleStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
+              padding: EdgeInsets.only(bottom: size(24)),
             ),
-            SizedBox(height: size(24)),
             AppTimeline(
               direction: _direction,
               isLoading: _isLoading,

@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/theme/theme.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 import 'typography_demo_page.dart';
 import 'animation_demo_page.dart';
 import 'date_extension_demo_page.dart';
@@ -31,6 +33,26 @@ import 'app_detail_appbar_demo_page.dart';
 import 'app_timeline_demo_page.dart';
 import 'app_progress_bar_demo_page.dart';
 import 'app_progress_circle_demo_page.dart';
+import 'app_image_demo_page.dart';
+import 'app_checkbox_demo_page.dart';
+import 'app_divider_demo_page.dart';
+import 'app_card_demo_page.dart';
+import 'app_badge_demo_page.dart';
+import 'app_avatar_demo_page.dart';
+import 'app_bottom_sheet_demo_page.dart';
+import 'app_state_view_demo_page.dart';
+import 'app_alert_demo_page.dart';
+import 'app_accordion_demo_page.dart';
+import 'app_loading_overlay_demo_page.dart';
+import 'app_date_range_picker_demo_page.dart';
+import 'app_search_bar_demo_page.dart';
+import 'app_quantity_stepper_demo_page.dart';
+import 'app_data_table_demo_page.dart';
+import 'app_line_chart_demo_page.dart';
+import 'app_bar_chart_demo_page.dart';
+import 'app_pie_chart_demo_page.dart';
+import 'app_sparkline_demo_page.dart';
+import 'app_gauge_chart_demo_page.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -88,6 +110,9 @@ class MyHomePage extends StatelessWidget {
             fontSize: size(20),
           ),
         ),
+        actions: const [
+          DemoCodeActionButton(doc: appSetupDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.md),
@@ -521,6 +546,286 @@ class MyHomePage extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (context) => const AppProgressCircleDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Image',
+            description: 'Gambar online dengan cache, skeleton, dan fallback',
+            icon: Icons.photo_outlined,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppImageDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Checkbox',
+            description: 'Checkbox bertema (solid, outline, tristate)',
+            icon: Icons.check_box,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppCheckboxDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Divider',
+            description: 'Garis pemisah solid, dashed, dan berlabel',
+            icon: Icons.horizontal_rule,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppDividerDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Card',
+            description: 'Kartu outlined, elevated, filled & stat KPI card',
+            icon: Icons.credit_card,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppCardDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Badge & Chip',
+            description: 'Tag status, counter badge notifikasi & filter chip',
+            icon: Icons.label_outline,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppBadgeDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Avatar & Group',
+            description: 'Avatar foto/inisial, status online & avatar stack',
+            icon: Icons.account_circle,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppAvatarDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Bottom Sheet',
+            description: 'Modal sheet custom, action sheet & konfirmasi',
+            icon: Icons.vertical_align_top,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppBottomSheetDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'Empty & Error State',
+            description: 'Placeholder data kosong & gagal muat dengan retry',
+            icon: Icons.inbox_outlined,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppStateViewDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Alert',
+            description: 'Banner inline info, success, warning & error',
+            icon: Icons.campaign_outlined,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppAlertDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Accordion',
+            description: 'Panel ekspansi & grup FAQ (exclusive/multi)',
+            icon: Icons.expand_more,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppAccordionDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Loading Overlay',
+            description: 'Overlay blocker loading deklaratif & imperatif',
+            icon: Icons.hourglass_top,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppLoadingOverlayDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Date Range Picker',
+            description: 'Pemilih rentang tanggal dengan preset cepat',
+            icon: Icons.date_range_outlined,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppDateRangePickerDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Search Bar',
+            description: 'Kolom pencarian standalone dengan debounce & clear',
+            icon: Icons.search,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppSearchBarDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Quantity Stepper',
+            description: 'Counter jumlah (- nilai +) dengan batas min/max',
+            icon: Icons.exposure_plus_1,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppQuantityStepperDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Data Table',
+            description: 'Tabel data generik (sort, select, striped, skeleton)',
+            icon: Icons.table_chart_outlined,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppDataTableDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Line Chart',
+            description: 'Grafik garis & area multi-series dengan tooltip interaktif',
+            icon: Icons.show_chart,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppLineChartDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Bar Chart',
+            description: 'Grafik batang vertical, horizontal, grouped & stacked',
+            icon: Icons.bar_chart,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppBarChartDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Pie & Donut Chart',
+            description: 'Grafik lingkaran & donat dengan slice pop-out & legend',
+            icon: Icons.pie_chart_outline,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppPieChartDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Sparkline',
+            description: 'Mini trend chart garis & bar untuk kartu KPI / tabel',
+            icon: Icons.ssid_chart,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppSparklineDemoPage(),
+                ),
+              );
+            },
+          ),
+          _buildMenuCard(
+            context,
+            title: 'App Gauge Chart',
+            description: 'Grafik gauge setengah lingkaran dengan segmen & gradient',
+            icon: Icons.speed,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AppGaugeChartDemoPage(),
                 ),
               );
             },

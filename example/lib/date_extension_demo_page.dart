@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class DateExtensionDemoPage extends StatefulWidget {
   const DateExtensionDemoPage({super.key});
@@ -23,12 +25,15 @@ class _DateExtensionDemoPageState extends State<DateExtensionDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: dateExtensionDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.md),
         children: [
-          _buildSectionTitle(context, '1. Format Date to String'),
+          _buildSectionTitle(context, '1. Format Date to String', 0),
           Text(
             'Raw Date: $_sampleDate',
             style: Theme.of(
@@ -67,7 +72,7 @@ class _DateExtensionDemoPageState extends State<DateExtensionDemoPage> {
             _sampleDate.formatted(AppDateTimeFormat.timeHm),
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '2. String to Date (Reverse)'),
+          _buildSectionTitle(context, '2. String to Date (Reverse)', 1),
           Text(
             'Input String: "$_customStringInput"',
             style: Theme.of(
@@ -84,7 +89,7 @@ class _DateExtensionDemoPageState extends State<DateExtensionDemoPage> {
                 'Invalid',
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '3. ISO String to Formatted Date'),
+          _buildSectionTitle(context, '3. ISO String to Formatted Date', 2),
           Text(
             'Input ISO String: "$_isoStringInput"',
             style: Theme.of(
@@ -98,7 +103,7 @@ class _DateExtensionDemoPageState extends State<DateExtensionDemoPage> {
             _isoStringInput.toFormattedDate(AppDateTimeFormat.dmyShortMonth),
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '4. Carbon / ISO API String'),
+          _buildSectionTitle(context, '4. Carbon / ISO API String', 2),
           Text(
             'Input Carbon String: "$_carbonApiInput"',
             style: Theme.of(
@@ -126,15 +131,18 @@ class _DateExtensionDemoPageState extends State<DateExtensionDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(BuildContext context, String title) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: context.uiTheme.primary,
-          fontWeight: FontWeight.bold,
-        ),
+  Widget _buildSectionTitle(
+    BuildContext context,
+    String title,
+    int exampleIndex,
+  ) {
+    return DemoSectionHeader(
+      title: title,
+      doc: dateExtensionDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+        color: context.uiTheme.primary,
+        fontWeight: FontWeight.bold,
       ),
     );
   }

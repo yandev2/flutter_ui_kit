@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class CurrencyExtensionDemoPage extends StatefulWidget {
   const CurrencyExtensionDemoPage({super.key});
@@ -24,12 +26,15 @@ class _CurrencyExtensionDemoPageState extends State<CurrencyExtensionDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: currencyExtensionDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.md),
         children: [
-          _buildSectionTitle(context, '1. Standard Rupiah'),
+          _buildSectionTitle(context, '1. Standard Rupiah', 0),
           _buildFormatDemo(
             context,
             '$_smallValue (no decimals)',
@@ -46,7 +51,7 @@ class _CurrencyExtensionDemoPageState extends State<CurrencyExtensionDemoPage> {
             _negativeValue.toRupiah(),
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '2. Other Currencies (Dollar, Euro)'),
+          _buildSectionTitle(context, '2. Other Currencies (Dollar, Euro)', 1),
           _buildFormatDemo(
             context,
             '$_valueWithDecimals to Dollar',
@@ -62,7 +67,7 @@ class _CurrencyExtensionDemoPageState extends State<CurrencyExtensionDemoPage> {
             ),
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '3. Compact Format (Large Numbers)'),
+          _buildSectionTitle(context, '3. Compact Format (Large Numbers)', 2),
           _buildFormatDemo(
             context,
             '$_largeValue (Rupiah Compact)',
@@ -74,7 +79,7 @@ class _CurrencyExtensionDemoPageState extends State<CurrencyExtensionDemoPage> {
             _largeValue.toDollar(compact: true),
           ),
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '4. Reverse Parse (String to Num)'),
+          _buildSectionTitle(context, '4. Reverse Parse (String to Num)', 3),
           _buildFormatDemo(
             context,
             '"Rp 1.500.000,50" -> Number',
@@ -96,15 +101,18 @@ class _CurrencyExtensionDemoPageState extends State<CurrencyExtensionDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(BuildContext context, String title) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: context.uiTheme.primary,
-          fontWeight: FontWeight.bold,
-        ),
+  Widget _buildSectionTitle(
+    BuildContext context,
+    String title,
+    int exampleIndex,
+  ) {
+    return DemoSectionHeader(
+      title: title,
+      doc: currencyExtensionDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+        color: context.uiTheme.primary,
+        fontWeight: FontWeight.bold,
       ),
     );
   }

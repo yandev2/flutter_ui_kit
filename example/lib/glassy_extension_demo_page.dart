@@ -1,6 +1,7 @@
-import 'package:example/widget_extension_demo_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class GlassyExtensionDemoPage extends StatefulWidget {
   const GlassyExtensionDemoPage({super.key});
@@ -20,7 +21,10 @@ class _GlassyExtensionDemoPageState extends State<GlassyExtensionDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: glassyExtensionDoc),
+        ],
       ),
       body: Stack(
         children: [
@@ -104,15 +108,17 @@ class _GlassyExtensionDemoPageState extends State<GlassyExtensionDemoPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            title,
-            style: const TextStyle(
+          DemoSectionHeader(
+            title: title,
+            doc: glassyExtensionDoc,
+            buttonColor: Colors.white,
+            titleStyle: const TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
               shadows: [Shadow(color: Colors.black45, blurRadius: 4)],
             ),
-          ).paddingBottom(AppSpacing.sm),
+          ),
           Container(
             padding: EdgeInsets.all(AppSpacing.lg),
             child: Column(

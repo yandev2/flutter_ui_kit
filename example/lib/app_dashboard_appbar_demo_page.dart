@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppDashboardAppbarDemoPage extends StatefulWidget {
   const AppDashboardAppbarDemoPage({super.key});
@@ -37,6 +39,7 @@ class _AppDashboardAppbarDemoPageState extends State<AppDashboardAppbarDemoPage>
               });
             },
           ),
+          const DemoCodeActionButton(doc: dashboardAppbarDoc),
         ],
       ),
       body: CustomScrollView(

@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/formatter_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class GenericFormattersDemoPage extends StatelessWidget {
   const GenericFormattersDemoPage({super.key});
@@ -14,7 +16,10 @@ class GenericFormattersDemoPage extends StatelessWidget {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: genericFormattersDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
@@ -31,7 +36,7 @@ class GenericFormattersDemoPage extends StatelessWidget {
           ).paddingOnly(bottom: AppSpacing.xl),
 
           // 1. Text Case
-          _buildSubtitle('1. UpperCase & LowerCase'),
+          _buildSubtitle('1. UpperCase & LowerCase', 0),
           _buildTextField(
             context,
             hint: 'Ketik apa saja (Otomatis Kapital)',
@@ -46,7 +51,7 @@ class GenericFormattersDemoPage extends StatelessWidget {
           SizedBox(height: AppSpacing.xl),
 
           // 2. Anti Spasi
-          _buildSubtitle('2. No-Space Formatter (Email/Username)'),
+          _buildSubtitle('2. No-Space Formatter (Email/Username)', 1),
           _buildTextField(
             context,
             hint: 'Coba ketik pakai spasi (Ditolak)',
@@ -56,7 +61,7 @@ class GenericFormattersDemoPage extends StatelessWidget {
           SizedBox(height: AppSpacing.xl),
 
           // 3. Masking - NPWP
-          _buildSubtitle('3. Generic Masking (NPWP)'),
+          _buildSubtitle('3. Generic Masking (NPWP)', 2),
           _buildTextField(
             context,
             hint: '12.345.678.9-012.000',
@@ -66,7 +71,7 @@ class GenericFormattersDemoPage extends StatelessWidget {
           SizedBox(height: AppSpacing.xl),
 
           // 4. Masking - Phone
-          _buildSubtitle('4. Generic Masking (Nomor HP)'),
+          _buildSubtitle('4. Generic Masking (Nomor HP)', 2),
           _buildTextField(
             context,
             hint: '0812-3456-7890',
@@ -76,7 +81,7 @@ class GenericFormattersDemoPage extends StatelessWidget {
           SizedBox(height: AppSpacing.xl),
 
           // 5. Card Number
-          _buildSubtitle('5. Generic Masking (Kartu Kredit)'),
+          _buildSubtitle('5. Generic Masking (Kartu Kredit)', 2),
           _buildTextField(
             context,
             hint: '1234 5678 9012 3456',
@@ -86,7 +91,7 @@ class GenericFormattersDemoPage extends StatelessWidget {
           SizedBox(height: AppSpacing.xl),
 
           // 6. Card Expiry
-          _buildSubtitle('6. Card Expiry Formatter'),
+          _buildSubtitle('6. Card Expiry Formatter', 3),
           _buildTextField(
             context,
             hint: 'MM/YY (Coba ketik angka > 12)',
@@ -98,11 +103,14 @@ class GenericFormattersDemoPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSubtitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontWeight: FontWeight.bold),
-    ).paddingOnly(bottom: AppSpacing.xs);
+  Widget _buildSubtitle(String title, int exampleIndex) {
+    return DemoSectionHeader(
+      title: title,
+      doc: genericFormattersDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: const TextStyle(fontWeight: FontWeight.bold),
+      padding: EdgeInsets.only(bottom: AppSpacing.xs),
+    );
   }
 
   Widget _buildTextField(

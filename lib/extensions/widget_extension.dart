@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Ekstensi super lengkap untuk mempermudah penulisan UI secara deklaratif
 /// dan meminimalisir deep-nesting pada pohon widget (Widget Tree).

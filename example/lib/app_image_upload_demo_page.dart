@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/input_and_selection_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppImageUploadDemoPage extends StatefulWidget {
   const AppImageUploadDemoPage({super.key});
@@ -21,13 +23,21 @@ class _AppImageUploadDemoPageState extends State<AppImageUploadDemoPage> {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontSize: size(20),
           ),
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: imageUploadDoc),
+        ],
       ),
       backgroundColor: context.uiTheme.background,
       body: SingleChildScrollView(
         padding: EdgeInsets.all(AppSpacing.md),
         child: Column(
           children: [
+            const DemoSectionHeader(
+              title: '1. Update Foto (URL + Lokal)',
+              doc: imageUploadDoc,
+              exampleIndex: 0,
+            ),
             AppImageUpload(
               title: 'Update Profile Picture',
               subtitle: 'PNG, JPG, or JPEG (Max 5MB)',
@@ -73,6 +83,11 @@ class _AppImageUploadDemoPageState extends State<AppImageUploadDemoPage> {
               },
             ),
             SizedBox(height: size(24)),
+            const DemoSectionHeader(
+              title: '2. Kamera Saja',
+              doc: imageUploadDoc,
+              exampleIndex: 1,
+            ),
             AppImageUpload(
               title: 'Upload Document (Camera Only)',
               subtitle: 'Take a clear photo of your ID card',

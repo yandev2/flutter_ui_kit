@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/input_and_selection_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppOtpDemoPage extends StatefulWidget {
   const AppOtpDemoPage({super.key});
@@ -21,13 +23,21 @@ class _AppOtpDemoPageState extends State<AppOtpDemoPage> {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontSize: size(20),
           ),
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: otpFormDoc),
+        ],
       ),
       backgroundColor: context.uiTheme.background,
       body: SingleChildScrollView(
         padding: EdgeInsets.all(AppSpacing.md),
         child: Column(
           children: [
+            const DemoSectionHeader(
+              title: '1. OTP 4 Digit + Tombol Verifikasi',
+              doc: otpFormDoc,
+              exampleIndex: 0,
+            ),
             AppOtpForm(
               title: 'Verifikasi OTP',
               description:
@@ -70,6 +80,11 @@ class _AppOtpDemoPageState extends State<AppOtpDemoPage> {
               },
             ),
             SizedBox(height: size(24)),
+            const DemoSectionHeader(
+              title: '2. OTP 6 Digit Auto-Submit',
+              doc: otpFormDoc,
+              exampleIndex: 1,
+            ),
             AppOtpForm(
               title: 'OTP 6 Digit',
               description: 'Contoh OTP dengan 6 digit tanpa tombol',

@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppSnackbarDemoPage extends StatefulWidget {
   const AppSnackbarDemoPage({super.key});
@@ -18,13 +20,22 @@ class _AppSnackbarDemoPageState extends State<AppSnackbarDemoPage> {
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontSize: size(20),
           ),
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: snackbarDoc),
+        ],
       ),
       backgroundColor: context.uiTheme.background,
       body: SingleChildScrollView(
         padding: EdgeInsets.all(AppSpacing.md),
         child: Column(
           children: [
+            DemoSectionHeader(
+              title: '1. Preset Variants',
+              doc: snackbarDoc,
+              exampleIndex: 0,
+              padding: EdgeInsets.only(bottom: size(16)),
+            ),
             AppButton(
               text: 'Show Success Snackbar',
               variant: AppButtonVariant.outline,
@@ -77,13 +88,15 @@ class _AppSnackbarDemoPageState extends State<AppSnackbarDemoPage> {
               },
             ),
             SizedBox(height: size(32)),
-            Text(
-              'Advanced Options',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+            DemoSectionHeader(
+              title: '2. Advanced Options',
+              doc: snackbarDoc,
+              exampleIndex: 1,
+              titleStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+              padding: EdgeInsets.only(bottom: size(16)),
             ),
-            SizedBox(height: size(16)),
             AppButton(
               text: 'Snackbar with Action',
               isMax: true,

@@ -6,8 +6,8 @@ A highly customizable and fully responsive Flutter UI Component package. Built w
 
 | | Minimum |
 |---|---|
-| Flutter | `>=3.44.0` |
-| Dart | `^3.12.0` |
+| Flutter | `>=3.50.0` |
+| Dart | `^3.14.0` |
 
 ## Installation
 
@@ -49,7 +49,7 @@ flutter pub get
 Because this package is responsive based on a design scale, you **must** wrap your `MaterialApp` with [`AppScaleInit`](lib/theme/app_scale.dart). It replaces direct usage of `ScreenUtilInit` and prevents oversized UI on web / wide screens.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/theme/theme.dart';
 
 void main() {
@@ -1355,6 +1355,7 @@ AppProgressCircle(
 
 | Package | Purpose |
 |---------|---------|
+| `material_ui` | Material Design widgets & theming (decoupled from Flutter SDK) |
 | `flutter_screenutil` | Base responsive scaling (wrapped by `AppScaleInit`) |
 | `heroicons` | Icon set for form fields, navigation, pickers |
 | `skeletonizer` | Loading skeleton for timeline, OTP, progress bar, etc. |

@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/input_and_selection_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppTimePickerDemoPage extends StatefulWidget {
   const AppTimePickerDemoPage({super.key});
@@ -23,19 +25,22 @@ class _AppTimePickerDemoPageState extends State<AppTimePickerDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: timePickerDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
         children: [
-          _buildSectionTitle('1. Basic Time Picker'),
+          _buildSectionTitle('1. Basic Time Picker', 0),
           AppTimePicker(
             hint: 'Pilih waktu',
             value: _selectedTime1,
             onChanged: (val) => setState(() => _selectedTime1 = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('2. With Title & Prefix Icon'),
+          _buildSectionTitle('2. With Title & Prefix Icon', 0),
           AppTimePicker(
             title: 'Waktu Kedatangan',
             hint: 'Kapan Anda tiba?',
@@ -44,7 +49,7 @@ class _AppTimePickerDemoPageState extends State<AppTimePickerDemoPage> {
             onChanged: (val) => setState(() => _selectedTime2 = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('3. Loading State'),
+          _buildSectionTitle('3. Loading State', 1),
           AppTimePicker(
             title: 'Waktu Sinkronisasi',
             hint: 'Sedang memuat data...',
@@ -57,10 +62,12 @@ class _AppTimePickerDemoPageState extends State<AppTimePickerDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-    ).paddingOnly(bottom: AppSpacing.sm);
+  Widget _buildSectionTitle(String title, int exampleIndex) {
+    return DemoSectionHeader(
+      title: title,
+      doc: timePickerDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    );
   }
 }

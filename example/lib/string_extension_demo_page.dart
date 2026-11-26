@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class StringExtensionDemoPage extends StatefulWidget {
   const StringExtensionDemoPage({super.key});
@@ -21,12 +23,15 @@ class _StringExtensionDemoPageState extends State<StringExtensionDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: stringExtensionDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.md),
         children: [
-          _buildSectionTitle(context, '1. Numeric Parsers'),
+          _buildSectionTitle(context, '1. Numeric Parsers', 0),
           _buildFormatDemo(
             context,
             '"15".toIntOrNull()',
@@ -39,7 +44,7 @@ class _StringExtensionDemoPageState extends State<StringExtensionDemoPage> {
           ),
 
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '2. Case Manipulators'),
+          _buildSectionTitle(context, '2. Case Manipulators', 1),
           _buildFormatDemo(
             context,
             '"hello".capitalize()',
@@ -67,7 +72,7 @@ class _StringExtensionDemoPageState extends State<StringExtensionDemoPage> {
           ),
 
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '3. Utility'),
+          _buildSectionTitle(context, '3. Utility', 1),
           _buildFormatDemo(
             context,
             '"This is a very long text".truncate(10)',
@@ -81,7 +86,7 @@ class _StringExtensionDemoPageState extends State<StringExtensionDemoPage> {
           _buildFormatDemo(context, '"flutter".reverse()', "flutter".reverse()),
 
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '4. Hex Color Parser'),
+          _buildSectionTitle(context, '4. Hex Color Parser', 2),
           ListTile(
             title: Text(
               '"#FF5733".toColor()',
@@ -98,7 +103,7 @@ class _StringExtensionDemoPageState extends State<StringExtensionDemoPage> {
           ),
 
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '5. Validators'),
+          _buildSectionTitle(context, '5. Validators', 2),
           _buildFormatDemo(
             context,
             '"test@email.com".isEmail',
@@ -141,7 +146,7 @@ class _StringExtensionDemoPageState extends State<StringExtensionDemoPage> {
           ),
 
           SizedBox(height: AppSpacing.xl),
-          _buildSectionTitle(context, '6. Carbon / API Date Formatters'),
+          _buildSectionTitle(context, '6. Carbon / API Date Formatters', 3),
           Text(
             'Input: "$_carbonApi"',
             style: Theme.of(
@@ -169,15 +174,18 @@ class _StringExtensionDemoPageState extends State<StringExtensionDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(BuildContext context, String title) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: context.uiTheme.primary,
-          fontWeight: FontWeight.bold,
-        ),
+  Widget _buildSectionTitle(
+    BuildContext context,
+    String title,
+    int exampleIndex,
+  ) {
+    return DemoSectionHeader(
+      title: title,
+      doc: stringExtensionDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+        color: context.uiTheme.primary,
+        fontWeight: FontWeight.bold,
       ),
     );
   }

@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/theme/theme.dart';
+import 'docs/theme_and_extension_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class TypographyDemoPage extends StatelessWidget {
   const TypographyDemoPage({super.key});
@@ -10,7 +12,10 @@ class TypographyDemoPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Typography Demo')
+        title: const Text('Typography Demo'),
+        actions: const [
+          DemoCodeActionButton(doc: typographyDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.md),

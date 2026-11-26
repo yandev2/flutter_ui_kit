@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/input_and_selection_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppTextFieldDemoPage extends StatefulWidget {
   const AppTextFieldDemoPage({super.key});
@@ -19,12 +21,15 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: textFieldDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
         children: [
-          _buildSectionTitle('1. Basic Text Field'),
+          _buildSectionTitle('1. Basic Text Field', 0),
           AppTextField(
             title: 'Username (with initialValue)',
             hint: 'Masukkan username',
@@ -37,7 +42,7 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
             },
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('2. Basic Text Field (Empty)'),
+          _buildSectionTitle('2. Basic Text Field (Empty)', 0),
           AppTextField(
             title: 'Username',
             hint: 'Masukkan username',
@@ -46,7 +51,7 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
             textInputAction: TextInputAction.next,
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('3. Error State Text Field'),
+          _buildSectionTitle('3. Error State Text Field', 1),
           AppTextField(
             title: 'Email Address',
             hint: 'johndoe@example.com',
@@ -58,7 +63,7 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
             inputFormatters: [NoSpaceFormatter()],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('4. Helper Text Field'),
+          _buildSectionTitle('4. Helper Text Field', 1),
           AppTextField(
             title: 'Nomor Telepon',
             hint: '0812-3456-7890',
@@ -70,7 +75,7 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
             inputFormatters: [MaskInputFormatter(mask: '####-####-####-####')],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('5. Password Field (Strength Indicator)'),
+          _buildSectionTitle('5. Password Field (Strength Indicator)', 2),
           AppPasswordField(
             title: 'Password Baru',
             hint: 'Minimal 8 karakter',
@@ -79,7 +84,7 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
             },
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('6. Currency Field (Rupiah)'),
+          _buildSectionTitle('6. Currency Field (Rupiah)', 2),
           AppCurrencyField(
             title: 'Nominal Transfer',
             hint: '0',
@@ -88,7 +93,7 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
             },
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('7. Multiline with Prefix Icon'),
+          _buildSectionTitle('7. Multiline with Prefix Icon', 3),
           AppTextField(
             title: 'Catatan',
             hint: 'Tulis catatan...',
@@ -100,10 +105,12 @@ class _AppTextFieldDemoPageState extends State<AppTextFieldDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-    ).paddingOnly(bottom: AppSpacing.sm);
+  Widget _buildSectionTitle(String title, int exampleIndex) {
+    return DemoSectionHeader(
+      title: title,
+      doc: textFieldDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    );
   }
 }

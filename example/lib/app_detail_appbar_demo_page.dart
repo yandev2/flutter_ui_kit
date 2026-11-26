@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppDetailAppbarDemoPage extends StatelessWidget {
   const AppDetailAppbarDemoPage({super.key});
@@ -14,6 +16,28 @@ class AppDetailAppbarDemoPage extends StatelessWidget {
             title: 'Detail Pembayaran',
             isBack: true,
             titleColor: Colors.amber,
+            actions: const [
+              DemoCodeActionButton(
+                doc: detailAppbarDoc,
+                iconColor: Colors.amber,
+              ),
+            ],
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.md,
+              AppSpacing.md,
+              0,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: DemoSectionHeader(
+                title: 'AppDetailAppbar Usage',
+                subtitle: 'SliverAppBar lengkung untuk halaman detail',
+                doc: detailAppbarDoc,
+                padding: EdgeInsets.only(bottom: AppSpacing.xs),
+              ),
+            ),
           ),
           SliverPadding(
             padding: EdgeInsets.all(AppSpacing.md),

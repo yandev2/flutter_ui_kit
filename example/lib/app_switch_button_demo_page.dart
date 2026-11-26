@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+
+import 'docs/input_and_selection_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppSwitchButtonDemoPage extends StatefulWidget {
   const AppSwitchButtonDemoPage({super.key});
@@ -21,21 +24,20 @@ class _AppSwitchButtonDemoPageState extends State<AppSwitchButtonDemoPage> {
       appBar: AppBar(
         title: Text(
           'AppSwitchButton Demo',
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge,
-        )
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        actions: const [DemoCodeActionButton(doc: switchButtonDoc)],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
         children: [
-          _buildSectionTitle('1. Basic Switch'),
+          _buildSectionTitle('1. Basic Switch', 0),
           AppSwitchButton(
             value: _switch1,
             onChanged: (val) => setState(() => _switch1 = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('2. With Title & Description'),
+          _buildSectionTitle('2. With Title & Description', 0),
           AppSwitchButton(
             value: _switch2,
             title: 'Enable Notifications',
@@ -44,7 +46,7 @@ class _AppSwitchButtonDemoPageState extends State<AppSwitchButtonDemoPage> {
             onChanged: (val) => setState(() => _switch2 = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('3. Control Position (Start)'),
+          _buildSectionTitle('3. Control Position (Start)', 1),
           AppSwitchButton(
             value: _switch3,
             title: 'Dark Mode',
@@ -52,7 +54,7 @@ class _AppSwitchButtonDemoPageState extends State<AppSwitchButtonDemoPage> {
             onChanged: (val) => setState(() => _switch3 = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('4. Custom Colors & Leading Icon'),
+          _buildSectionTitle('4. Custom Colors & Leading Icon', 1),
           AppSwitchButton(
             value: _switch4,
             title: 'Bluetooth',
@@ -67,7 +69,7 @@ class _AppSwitchButtonDemoPageState extends State<AppSwitchButtonDemoPage> {
             onChanged: (val) => setState(() => _switch4 = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('5. Disabled State with Error'),
+          _buildSectionTitle('5. Disabled State with Error', 1),
           const AppSwitchButton(
             value: false,
             title: 'Location Services',
@@ -81,10 +83,12 @@ class _AppSwitchButtonDemoPageState extends State<AppSwitchButtonDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-    ).paddingOnly(bottom: AppSpacing.sm);
+  Widget _buildSectionTitle(String title, int exampleIndex) {
+    return DemoSectionHeader(
+      title: title,
+      doc: switchButtonDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    );
   }
 }

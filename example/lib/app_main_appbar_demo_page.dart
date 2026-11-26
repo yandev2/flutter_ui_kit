@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 enum _DemoMode { search, tabFilter }
 
@@ -96,6 +98,11 @@ class _AppMainAppbarDemoPageState extends State<AppMainAppbarDemoPage> {
                 AppSnackbar.info(context, title: 'Pencarian di-reset');
               },
               actions: [
+                DemoCodeActionButton(
+                  doc: mainAppbarDoc,
+                  initialIndex: 0,
+                  iconColor: context.uiTheme.onPrimary,
+                ),
                 IconButton(
                   icon: HeroIcon(
                     HeroIcons.adjustmentsHorizontal,
@@ -205,6 +212,11 @@ class _AppMainAppbarDemoPageState extends State<AppMainAppbarDemoPage> {
                 padding: EdgeInsets.all(size(2)),
               ),
               actions: [
+                DemoCodeActionButton(
+                  doc: mainAppbarDoc,
+                  initialIndex: 1,
+                  iconColor: context.uiTheme.onPrimary,
+                ),
                 IconButton(
                   icon: HeroIcon(
                     HeroIcons.adjustmentsHorizontal,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -136,25 +136,12 @@ class _AppFileUploadState extends State<AppFileUpload> {
 
   Future<void> _pickFile() async {
     try {
-      final dynamic result = await FilePicker.pickFiles(
+      final PlatformFile? file = await FilePicker.pickFile(
         type: widget.allowedExtensions != null ? FileType.custom : FileType.any,
         allowedExtensions: widget.allowedExtensions,
-        // ignore: deprecated_member_use
-        allowMultiple: false,
       );
 
-      String? path;
-      if (result is List<PlatformFile>) {
-        path = result.firstOrNull?.path;
-      } else if (result != null) {
-        try {
-          final dynamic files = (result as dynamic).files;
-          if (files is List && files.isNotEmpty) {
-            path = (files.first as dynamic).path as String?;
-          }
-        } catch (_) {}
-      }
-
+      final path = file?.path;
       if (path != null) {
         widget.onFileSelected?.call(path);
       }

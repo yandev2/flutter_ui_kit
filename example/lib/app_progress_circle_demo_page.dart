@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppProgressCircleDemoPage extends StatefulWidget {
   const AppProgressCircleDemoPage({super.key});
@@ -33,6 +35,7 @@ class _AppProgressCircleDemoPageState extends State<AppProgressCircleDemoPage> {
               });
             },
           ),
+          const DemoCodeActionButton(doc: progressCircleDoc),
         ],
       ),
       backgroundColor: context.uiTheme.background,
@@ -41,13 +44,15 @@ class _AppProgressCircleDemoPageState extends State<AppProgressCircleDemoPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Gradient Showcase',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            DemoSectionHeader(
+              title: 'Gradient Showcase',
+              doc: progressCircleDoc,
+              exampleIndex: 0,
+              titleStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
+              padding: EdgeInsets.only(bottom: size(16)),
             ),
-            SizedBox(height: size(16)),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
@@ -91,13 +96,15 @@ class _AppProgressCircleDemoPageState extends State<AppProgressCircleDemoPage> {
               ),
             ),
             SizedBox(height: size(32)),
-            Text(
-              'Solid Color',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            DemoSectionHeader(
+              title: 'Solid Color',
+              doc: progressCircleDoc,
+              exampleIndex: 1,
+              titleStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
+              padding: EdgeInsets.only(bottom: size(16)),
             ),
-            SizedBox(height: size(16)),
             Center(
               child: AppProgressCircle(
                 progress: 0.65,
@@ -109,13 +116,15 @@ class _AppProgressCircleDemoPageState extends State<AppProgressCircleDemoPage> {
               ),
             ),
             SizedBox(height: size(32)),
-            Text(
-              'Custom Styles & Size',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            DemoSectionHeader(
+              title: 'Custom Styles & Size',
+              doc: progressCircleDoc,
+              exampleIndex: 1,
+              titleStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
+              padding: EdgeInsets.only(bottom: size(16)),
             ),
-            SizedBox(height: size(16)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -151,13 +160,15 @@ class _AppProgressCircleDemoPageState extends State<AppProgressCircleDemoPage> {
               ],
             ),
             SizedBox(height: size(32)),
-            Text(
-              'Interactive Demo',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            DemoSectionHeader(
+              title: 'Interactive Demo',
+              doc: progressCircleDoc,
+              exampleIndex: 0,
+              titleStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
+              padding: EdgeInsets.only(bottom: size(16)),
             ),
-            SizedBox(height: size(16)),
             Center(
               child: AppProgressCircle(
                 progress: _progress,

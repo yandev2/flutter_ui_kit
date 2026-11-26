@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/feedback_and_navigation_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppProgressBarDemoPage extends StatefulWidget {
   const AppProgressBarDemoPage({super.key});
@@ -33,6 +35,7 @@ class _AppProgressBarDemoPageState extends State<AppProgressBarDemoPage> {
               });
             },
           ),
+          const DemoCodeActionButton(doc: progressBarDoc),
         ],
       ),
       backgroundColor: context.uiTheme.background,
@@ -41,13 +44,14 @@ class _AppProgressBarDemoPageState extends State<AppProgressBarDemoPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Interactive Demo',
-              style: Theme.of(
+            DemoSectionHeader(
+              title: 'Interactive Demo',
+              doc: progressBarDoc,
+              titleStyle: Theme.of(
                 context,
               ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              padding: EdgeInsets.only(bottom: size(24)),
             ),
-            SizedBox(height: size(24)),
 
             AppProgressBar(
               progress: _progress,

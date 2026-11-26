@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:heroicons/heroicons.dart';
 import 'package:ui_component_flutter/ui_component_flutter.dart';
+import 'docs/input_and_selection_docs.dart';
+import 'widgets/code_preview_dialog.dart';
 
 class AppDropdownDemoPage extends StatefulWidget {
   const AppDropdownDemoPage({super.key});
@@ -34,12 +36,15 @@ class _AppDropdownDemoPageState extends State<AppDropdownDemoPage> {
           style: Theme.of(
             context,
           ).textTheme.titleLarge,
-        )
+        ),
+        actions: const [
+          DemoCodeActionButton(doc: dropdownAndSelectionDoc),
+        ],
       ),
       body: ListView(
         padding: EdgeInsets.all(AppSpacing.xl),
         children: [
-          _buildSectionTitle('1. Single Dropdown'),
+          _buildSectionTitle('1. Single Dropdown', 0),
           AppDropdown(
             title: 'Pilih Framework',
             hint: 'Pilih satu',
@@ -49,7 +54,7 @@ class _AppDropdownDemoPageState extends State<AppDropdownDemoPage> {
             onChanged: (val) => setState(() => _singleValue = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('2. Multiple Dropdown'),
+          _buildSectionTitle('2. Multiple Dropdown', 0),
           AppDropdown(
             title: 'Pilih Skill',
             hint: 'Pilih beberapa',
@@ -60,7 +65,7 @@ class _AppDropdownDemoPageState extends State<AppDropdownDemoPage> {
             onMultiChanged: (val) => setState(() => _multiValues = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('3. Read Only Dropdown'),
+          _buildSectionTitle('3. Read Only Dropdown', 0),
           AppDropdown(
             title: 'Kategori (Locked)',
             hint: 'Tidak bisa diubah',
@@ -70,16 +75,11 @@ class _AppDropdownDemoPageState extends State<AppDropdownDemoPage> {
             onChanged: (_) {},
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('4. Selection Tile'),
+          _buildSectionTitle('4. Selection Tile', 1),
           AppSelectionTile(
-            control: Checkbox(
+            control: AppCheckbox(
               value: _tileSelected,
               onChanged: (_) {},
-              fillColor: WidgetStateProperty.resolveWith(
-                (states) => states.contains(WidgetState.selected)
-                    ? context.uiTheme.primary
-                    : null,
-              ),
             ),
             title: 'Setuju Syarat & Ketentuan',
             description: 'Baca secara detail sebelum menyetujui perjanjian',
@@ -87,7 +87,7 @@ class _AppDropdownDemoPageState extends State<AppDropdownDemoPage> {
             onChanged: (val) => setState(() => _tileSelected = val),
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('5. Selection Pill'),
+          _buildSectionTitle('5. Selection Pill', 1),
           Wrap(
             spacing: 8,
             children: [
@@ -100,7 +100,7 @@ class _AppDropdownDemoPageState extends State<AppDropdownDemoPage> {
             ],
           ).paddingOnly(bottom: AppSpacing.xl),
 
-          _buildSectionTitle('6. Radio Button Selection'),
+          _buildSectionTitle('6. Radio Button Selection', 2),
           AppRadio<String>(
             value: 'option_1',
             groupValue: _radioValue,
@@ -124,10 +124,12 @@ class _AppDropdownDemoPageState extends State<AppDropdownDemoPage> {
     );
   }
 
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-    ).paddingOnly(bottom: AppSpacing.sm);
+  Widget _buildSectionTitle(String title, int exampleIndex) {
+    return DemoSectionHeader(
+      title: title,
+      doc: dropdownAndSelectionDoc,
+      exampleIndex: exampleIndex,
+      titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    );
   }
 }
